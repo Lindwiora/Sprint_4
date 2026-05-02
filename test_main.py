@@ -18,11 +18,16 @@ class TestBooksCollector:
         collection.add_new_book(first_book)
         assert collection.get_book_genre(first_book) == ''
 
+    '''Проверка получения словаря books_genre'''
+
+    def test_get_books_genre_returns_dict(self, collection):
+        collection.add_new_book('Хоббит')
+        result = collection.get_books_genre()
+        assert isinstance(result, dict) and 'Хоббит' in result
+
     '''Негативная проверка добавления книг с именем 0 и больше 40 символов'''
 
-    @pytest.mark.parametrize('book',
-                             ['', 'МастерМастерМастерМастерМастерМастерМастер']
-                             )
+    @pytest.mark.parametrize('book', ['', 'МастерМастерМастерМастерМастерМастерМастер'])
     def test_add_new_book_add_incorrect_name_not_added(self, book, collection):
         collection.add_new_book(book)
         assert len(collection.get_books_genre()) == 0
@@ -43,6 +48,15 @@ class TestBooksCollector:
         collection.add_new_book(first_book)
         collection.set_book_genre(first_book, genre)
         assert collection.get_book_genre(first_book) == genre
+
+    '''Проверка получения жанра книги по имени'''
+
+    def test_get_book_genre_returns_correct_genre(self, collection):
+        book = 'Дюна'
+        genre = 'Фантастика'
+        collection.add_new_book(book)
+        collection.set_book_genre(book, genre)
+        assert collection.get_book_genre(book) == genre
 
     '''Проверка изменения жанра из списка genre книге из списка books_genre'''
 
@@ -78,7 +92,9 @@ class TestBooksCollector:
 
     def test_get_books_for_children_success(self, collection_five_books):
         children_books = collection_five_books.get_books_for_children()
-        assert len(children_books) == 3 and children_books == ['Властелин колец', 'Король лев', 'Сон в летнюю ночь']
+        assert len(children_books) == 3 and children_books == [
+            'Властелин колец', 'Король лев', 'Сон в летнюю ночь'
+        ]
 
     '''Проверка добавления книги из списка books_genre в избранное'''
 
@@ -88,6 +104,15 @@ class TestBooksCollector:
         collection.add_book_in_favorites(first_book)
         favorites = collection.get_list_of_favorites_books()
         assert len(favorites) == 1 and favorites[0] == first_book
+
+    '''Проверка получения списка избранных книг'''
+
+    def test_get_list_of_favorites_books_returns_list(self, collection):
+        book = 'Хоббит'
+        collection.add_new_book(book)
+        collection.add_book_in_favorites(book)
+        result = collection.get_list_of_favorites_books()
+        assert isinstance(result, list) and result == [book]
 
     '''Негативная проверка добавления книги не из списка books_genre в избранное'''
 
